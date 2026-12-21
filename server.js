@@ -1,24 +1,24 @@
-const express = require('express');
-const app = express();
+import express from "express";
+import {
+  getAkun,
+  getAkunById,
+  tambahAkun,
+  login,
+  ubahAkun,
+  hapusAkun,
+} from "./controllers/akunController.js";
 
-const {
-    getAkun,
-    getAkunById,
-    createAkun,
-    loginAkun,
-    updateAkun,
-    deleteAkun
-} = require('./controllers/akunController');
+const app = express();
 
 app.use(express.json());
 
-app.get('/akun', getAkun);
-app.get('/akun/:id', getAkunById);
-app.post('/akun', createAkun);
-app.post('/login', loginAkun);
-app.put('/akun/:id', updateAkun);
-app.delete('/akun/:id', deleteAkun);
+app.get("/akun", getAkun);
+app.get("/akun/:id", getAkunById);
+app.post("/akun", tambahAkun);
+app.post("/login", login);
+app.put("/akun/:id", ubahAkun);
+app.delete("/akun/:id", hapusAkun);
 
 app.listen(3000, () => {
-    console.log('Server berjalan di http://localhost:3000');
+  console.log("Server berjalan di http://localhost:3000");
 });
