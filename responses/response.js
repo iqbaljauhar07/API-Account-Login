@@ -1,12 +1,26 @@
-export const sukses = (res, kode, pesan, data = null) => {
-  return res.status(kode).json({ status: true, message: pesan, data });
-};
+function sukses(res, kode, pesan, data = null) {
+    return res.status(kode).json({
+        status: true,
+        message: pesan,
+        data: data
+    });
+}
 
-export const gagal = (res, kode, pesan) => {
-  return res.status(kode).json({ status: false, message: pesan, data: null });
-};
+function gagal(res, kode, pesan, data = null) {
+    return res.status(kode).json({
+        status: false,
+        message: pesan,
+        data: data
+    });
+}
 
-export const tanpaPassword = (item) => {
-  const { password, ...sisa } = item;
-  return sisa;
+function tanpaPassword(item) {
+    const { password, ...data } = item;
+    return data;
+}
+
+module.exports = {
+    sukses,
+    gagal,
+    tanpaPassword
 };
