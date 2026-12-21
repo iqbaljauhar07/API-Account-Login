@@ -1,6 +1,6 @@
-const bcrypt = require('bcrypt');
+import bcrypt from "bcrypt";
 
-const akun = [
+export const akun = [
     {
         id: 1,
         nama: "Asep",
@@ -37,5 +37,3 @@ const akun = [
         password: bcrypt.hashSync("yono123", 10)
     }
 ];
-
-module.exports = akun;
