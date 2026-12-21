@@ -3,6 +3,7 @@ const app = express();
 
 const {
     getAkun,
+    getAkunById,
     createAkun,
     loginAkun,
     updateAkun,
@@ -11,19 +12,11 @@ const {
 
 app.use(express.json());
 
-// Menampilkan akun
 app.get('/akun', getAkun);
-
-// Membuat akun
+app.get('/akun/:id', getAkunById);
 app.post('/akun', createAkun);
-
-// Login
 app.post('/login', loginAkun);
-
-// Mengubah akun
 app.put('/akun/:id', updateAkun);
-
-// Menghapus akun
 app.delete('/akun/:id', deleteAkun);
 
 app.listen(3000, () => {
