@@ -107,5 +107,6 @@ export const hapusAkun = (req, res) => {
 export const createAkun = tambahAkun;
 export const loginAkun = login;
 export const updateAkun = ubahAkun;
+export const patchAkun = ubahAkun;
 export const deleteAkun = hapusAkun;
 
