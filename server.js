@@ -6,6 +6,7 @@ import {
   login,
   ubahAkun,
   hapusAkun,
+  patchAkun,
 } from "./controllers/akunController.js";
 
 const app = express();
@@ -17,6 +18,7 @@ app.get("/akun/:id", getAkunById);
 app.post("/akun", tambahAkun);
 app.post("/login", login);
 app.put("/akun/:id", ubahAkun);
+app.patch("/akun/:id", patchAkun);
 app.delete("/akun/:id", hapusAkun);
 
 app.listen(3000, () => {

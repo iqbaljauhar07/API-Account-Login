@@ -10,7 +10,7 @@ id, username, email, password (password harus berbentuk hash bcrypt)
 - server.js: express.json(), route, app.listen
 
 ## Endpoint
-GET /akun, GET /akun/:id, POST /akun, PUT /akun/:id, DELETE /akun/:id, POST /login
+GET /akun, GET /akun/:id, POST /akun, PUT /akun/:id, PATCH /akun/:id, DELETE /akun/:id, POST /login
 
 ## Format respons
 { status, message, data }
